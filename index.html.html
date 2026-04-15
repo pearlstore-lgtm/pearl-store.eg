@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearl | Pure Beauty. Pure You.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --nibeti: #630d0d;
+            --gold: #d4af37;
+            --soft-bg: rgba(255, 248, 240, 0.6);
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            background-color: #fff;
+            /* استخدام رابط مباشر للوجو المرفوع ليكون خلفية شفافة */
+            background-image: url('https://i.ibb.co/hKgjD6k/image-8.png'); 
+            background-repeat: no-repeat;
+            background-position: center 200px;
+            background-size: 80%;
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+
+        /* Header */
+        header { 
+            background-color: var(--nibeti); 
+            color: white; 
+            padding: 15px 5%; 
+            display: grid; 
+            grid-template-columns: auto 1fr auto; 
+            align-items: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        
+        .header-logo { height: 60px; /* جعل اللوجو أكبر قليلاً في الهيدر */ mix-blend-mode: screen; }
+        
+        .main-nav { display: flex; justify-content: center; gap: 25px; }
+        
+        .main-nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 15px; 
+            transition: 0.3s; 
+            padding: 5px 10px;
+        }
+        
+        .main-nav a:hover { color: var(--gold); }
+        
+        .lang-btn { 
+            background: transparent; 
+            color: white; 
+            border: 1px solid rgba(255,255,255,0.4); 
+            padding: 6px 15px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        
+        .lang-btn:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+        /* Sidebar Navigation */
+        @keyframes sideWave { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-10px); } }
+        
+        .sidebar-nav { position: fixed; top: 180px; z-index: 500; display: flex; flex-direction: column; gap: 15px; }
+        
+        [dir="rtl"] .sidebar-nav { right: 0; } 
+        [dir="ltr"] .sidebar-nav { left: 0; }
+        
+        .nav-category { 
+            background: var(--nibeti); 
+            padding: 15px 30px; 
+            cursor: pointer; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25); 
+            animation: sideWave 3.5s infinite ease-in-out; 
+            transition: 0.3s; 
+            color: white; 
+            font-weight: bold; 
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        [dir="rtl"] .nav-category { border-radius: 30px 0 0 30px; border-left: 5px solid var(--gold); }
+        [dir="ltr"] .nav-category { border-radius: 0 30px 30px 0; border-right: 5px solid var(--gold); }
+        
+        .nav-category:hover { background: #821111; padding-right: 35px; }
+
+        /* Sections */
+        section { 
+            padding: 50px 7%; 
+            margin: 30px auto; 
+            max-width: 1200px; 
+            background: var(--soft-bg); 
+            border-radius: 35px; 
+            backdrop-filter: blur(8px); 
+            text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .section-title { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--nibeti); margin-bottom: 25px; }
+        
+        /* About Us Text */
+        .about-text { font-size: 19px; line-height: 1.9; color: #444; max-width: 850px; margin: 0 auto; text-align: justify; }
+
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; padding: 20px 0; }
+        
+        .card { 
+            background: white; 
+            border-radius: 25px; 
+            padding: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07); 
+            transition: 0.4s; 
+            border: 1px solid #f0f0f0; 
+            position: relative; 
+            overflow: hidden;
+        }
+        
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+        
+        .card img { width: 100%; border-radius: 20px; height: 260px; object-fit: cover; margin-bottom: 15px; }
+        
+        .buy-btn { 
+            width: 100%; 
+            background: var(--nibeti); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            font-size: 16px;
+            margin-top: 15px; 
+            transition: 0.3s; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .buy-btn:hover { background: #821111; }
+
+        /* Cart Sidebar */
+        .cart-sidebar { 
+            position: fixed; 
+            top: 0; 
+            width: 380px; 
+            height: 100%; 
+            background: white; 
+            z-index: 2000; 
+            transition: 0.5s ease-in-out; 
+            box-shadow: -5px 0 30px rgba(0,0,0,0.35); 
+            padding: 25px; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        [dir="rtl"] .cart-sidebar { right: -420px; } 
+        [dir="ltr"] .cart-sidebar { left: -420px; }
+        
+        .cart-sidebar.open { right: 0; left: auto; }
+        
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 0; 
+            border-bottom: 1px solid #eee; 
+            gap: 10px;
+        }
+        
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-title { font-weight: bold; font-size: 16px; margin-bottom: 3px; }
+        .cart-item-price { color: var(--nibeti); font-size: 14px; }
+        
+        .qty-control { display: flex; align-items: center; gap: 10px; }
+        .qty-btn { border: none; background: #f0f0f0; border-radius: 8px; padding: 4px 10px; cursor: pointer; transition: 0.2s; }
+        .qty-btn:hover { background: #e0e0e0; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 3000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white; padding: 40px; border-radius: 25px; width: 90%; max-width: 450px; text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25); animation: fadeInModal 0.4s ease;
+        }
+        
+        @keyframes fadeInModal { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .modal-content input { 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 18px; 
+            border: 1px solid #ddd; 
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        
+        .modal-content input:focus { border-color: var(--nibeti); outline: none; }
+
+        /* Floating Cart */
+        .floating-cart { 
+            position: fixed; bottom: 40px; width: 70px; height: 70px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; z-index: 1000; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35); cursor: pointer; background: var(--nibeti); color: white; 
+            transition: 0.3s;
+        }
+        
+        [dir="rtl"] .floating-cart { left: 40px; } 
+        [dir="ltr"] .floating-cart { right: 40px; }
+        
+        .floating-cart:hover { transform: scale(1.1); }
+        
+        .cart-count-badge { 
+            position: absolute; 
+            top: -7px; 
+            right: -7px; 
+            background: var(--gold); 
+            color: var(--nibeti); 
+            font-size: 13px; 
+            padding: 4px 10px; 
+            border-radius: 50%; 
+            font-weight: bold; 
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer { 
+            background: var(--soft-bg); 
+            padding: 40px 7% 20px; 
+            text-align: center; 
+            margin-top: 50px; 
+            border-radius: 35px 35px 0 0; 
+            backdrop-filter: blur(5px);
+        }
+        
+        .social-links { display: flex; justify-content: center; gap: 30px; margin: 25px 0; }
+        .social-links a { color: var(--nibeti); font-size: 32px; transition: 0.3s ease; }
+        .social-links a:hover { color: var(--gold); transform: translateY(-7px); }
+        
+        .footer-logo { height: 70px; mix-blend-mode: multiply; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://i.ibb.co/hKgjD6k/image-8.png" alt="Pearl Logo" class="header-logo">
+    <nav class="main-nav">
+        <a href="#home" id="linkHome">الرئيسية</a>
+        <a href="#about" id="linkAbout">من نحن</a>
+        <a href="#products" id="linkStore">المنتجات</a>
+    </nav>
+    <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">EN</button>
+</header>
+
+<div class="sidebar-nav" id="sidebar"></div>
+
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2 id="cartTitle" style="color:var(--nibeti); margin:0;">سلة المشتريات</h2>
+        <i class="fas fa-times" onclick="toggleCart()" style="cursor:pointer; font-size:26px;"></i>
+    </div>
+    <div id="cartItems" style="flex-grow:1; overflow-y:auto; padding-right: 5px;"></div>
+    <div style="border-top:2px solid var(--nibeti); padding-top:15px; margin-bottom: 15px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:19px; margin-bottom:15px;">
+            <span id="textTotal">الإجمالي:</span>
+            <span id="cartTotalSum">0 EGP</span>
+        </div>
+        <button class="buy-btn" onclick="openCheckoutModal()" style="background:#25D366; font-size:17px; margin-top: 0;">
+            <i class="fab fa-whatsapp"></i> <span id="textOrderNow">إتمام الشراء</span>
+        </button>
+    </div>
+</div>
+
+<div id="checkoutModal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="modalHeading" style="color:var(--nibeti); margin-top:0;">بيانات الشحن</h3>
+        <input type="text" id="userName" placeholder="الاسم بالكامل" required>
+        <input type="tel" id="userPhone" placeholder="رقم التليفون" required>
+        <input type="text" id="userAddress" placeholder="العنوان بالتفصيل" required>
+        <button class="buy-btn" onclick="sendOrder()">تأكيد وإرسال للواتساب</button>
+        <button style="background:none; border:none; color:gray; margin-top:15px; cursor:pointer; font-size: 15px;" onclick="closeCheckoutModal()">إلغاء</button>
+    </div>
+</div>
+
+<section id="home" style="background:transparent; padding: 60px 0;">
+    <h1 id="heroTitle" style="font-size:55px; color:var(--nibeti); margin-top:0; font-family: 'Playfair Display', serif;">متجر Pearl</h1>
+    <p id="heroDesc" style="font-size: 19px; color: #555; margin-bottom:0;">Pure Beauty. Pure You.</p>
+</section>
+
+<section id="about">
+    <h2 class="section-title" id="titleAbout">من نحن</h2>
+    <div class="about-text" id="aboutText">
+        في متجر Pearl، نؤمن أن الجمال يبدأ من العناية بالتفاصيل. نحن متخصصون في تقديم أفضل مستحضرات العناية بالبشرة والشعر المختارة بعناية لتمنحكِ الإشراقة التي تستحقينها. هدفنا هو الجمع بين الجودة الفائقة والنتائج الملموسة لتكوني دائماً كاللؤلؤة المتوهجة.
+    </div>
+</section>
+
+<section id="products">
+    <h2 class="section-title" id="titleProducts">منتجاتنا المميزة</h2>
+    <div id="productsGrid" class="products-grid"></div>
+</section>
+
+<footer>
+    <img src="https://i.ibb.co/hKgjD6k/image-8.png" alt="Pearl Logo" class="footer-logo">
+    <h3 id="footerTitle" style="color:var(--nibeti); margin-top: 5px; font-weight: bold;">Pure Beauty. Pure You.</h3>
+    <div class="social-links">
+        <a href="https://www.facebook.com/share/17TZ3EJxqZ/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/pearl_store.eg" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@pearl_store.eg" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/201204477877" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p style="margin-top: 25px; color: #777; font-size: 14px;">© 2024 Pearl Store. All rights reserved.</p>
+</footer>
+
+<div class="floating-cart" onclick="toggleCart()">
+    <i class="fas fa-shopping-bag" style="font-size:30px;"></i>
+    <span id="cartCount" class="cart-count-badge">0</span>
+</div>
+
+<script>
+    let currentLang = 'ar';
+    let cart = [];
+    const myWhatsApp = "201204477877";
+    let orderNumber = localStorage.getItem('orderNumber') ? parseInt(localStorage.getItem('orderNumber')) : 100;
+
+    const translations = {
+        ar: {
+            langBtn: 'EN', linkHome: 'الرئيسية', linkAbout: 'من نحن', linkStore: 'المنتجات',
+            heroTitle: 'متجر Pearl', heroDesc: 'أرقى مستحضرات العناية.. لجمال يدوم.',
+            titleAbout: 'من نحن', 
+            aboutText: 'في متجر Pearl، نؤمن أن الجمال يبدأ من العناية بالتفاصيل. نحن متخصصون في تقديم أفضل مستحضرات العناية بالبشرة والشعر المختارة بعناية لتمنحكِ الإشراقة التي تستحقينها. هدفنا هو الجمع بين الجودة الفائقة والنتائج الملموسة لتكوني دائماً كاللؤلؤة المتوهجة.',
+            titleProducts: 'قائمة المنتجات', addBtn: 'أضف للسلة', cartTitle: 'سلتك', textTotal: 'الإجمالي:', textOrderNow: 'إتمام الشراء',
+            modalHeading: 'بيانات الشحن', namePh: 'الاسم بالكامل', phonePh: 'رقم التليفون', addrPh: 'العنوان بالتفصيل', footerTitle: 'تواصلوا معنا',
+            categories: { all: 'الكل', skincare: 'سكين كير', hair: 'شعر', skin: 'بشرة', deo: 'مزيلات' }
+        },
+        en: {
+            langBtn: 'AR', linkHome: 'Home', linkAbout: 'About Us', linkStore: 'Store',
+            heroTitle: 'Pearl Store', heroDesc: 'Premium Care Products.. For Beauty That Lasts.',
+            titleAbout: 'About Us',
+            aboutText: 'At Pearl Store, we believe beauty starts with attention to detail. We specialize in providing the finest skin and hair care products, carefully selected to give you the glow you deserve. Our goal is to combine superior quality with tangible results so you can always shine like a pearl.',
+            titleProducts: 'Our Products', addBtn: 'Add to Cart', cartTitle: 'Your Cart', textTotal: 'Total:', textOrderNow: 'Checkout',
+            modalHeading: 'Shipping Details', namePh: 'Full Name', phonePh: 'Phone Number', addrPh: 'Detailed Address', footerTitle: 'Follow Us',
+            categories: { all: 'All', skincare: 'Skin Care', hair: 'Hair', skin: 'Body', deo: 'Deodorants' }
+        }
+    };
+
+    // بيانات المنتجات مع صور حقيقية مرفوعة على سيرفر صور
+    const productsData = [
+        { id: 1, category: 'skincare', titleAr: "مجموعة العناية الشاملة", titleEn: "Complete Care Set", price: 1250, img: "https://images.unsplash.com/photo-1616682782784-0ff44101e4ec?w=500" },
+        { id: 2, category: 'hair', titleAr: "شامبو ترميم", titleEn: "Repair Shampoo", price: 450, img: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=500" },
+        { id: 3, category: 'skincare', titleAr: "سيروم الهيالورونيك", titleEn: "Hyaluronic Serum", price: 580, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500" },
+        { id: 4, category: 'deo', titleAr: "مزيل عرق منعش", titleEn: "Fresh Deodorant", price: 190, img: "https://images.unsplash.com/photo-1619451421422-9650b2847c1b?w=500" },
+        { id: 5, category: 'skin', titleAr: "لوشن مرطب للجسم", titleEn: "Hydrating Body Lotion", price: 340, img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500" },
+        { id: 6, category: 'hair', titleAr: "قناع مغذي للشعر", titleEn: "Nourishing Hair Mask", price: 510, img: "https://images.unsplash.com/photo-1576722238491-645396556f8a?w=500" }
+    ];
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        document.getElementById('mainHtml').dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        updateUI();
+    }
+
+    function updateUI() {
+        const t = translations[currentLang];
+        document.getElementById('langBtn').innerText = t.langBtn;
+        document.getElementById('linkHome').innerText = t.linkHome;
+        document.getElementById('linkAbout').innerText = t.linkAbout;
+        document.getElementById('linkStore').innerText = t.linkStore;
+        document.getElementById('heroTitle').innerText = t.heroTitle;
+        document.getElementById('heroDesc').innerText = t.heroDesc;
+        document.getElementById('titleAbout').innerText = t.titleAbout;
+        document.getElementById('aboutText').innerText = t.aboutText;
+        document.getElementById('titleProducts').innerText = t.titleProducts;
+        document.getElementById('cartTitle').innerText = t.cartTitle;
+        document.getElementById('textTotal').innerText = t.textTotal;
+        document.getElementById('textOrderNow').innerText = t.textOrderNow;
+        document.getElementById('modalHeading').innerText = t.modalHeading;
+        document.getElementById('userName').placeholder = t.namePh;
+        document.getElementById('userPhone').placeholder = t.phonePh;
+        document.getElementById('userAddress').placeholder = t.addrPh;
+        // document.getElementById('footerTitle').innerText = t.footerTitle; // Footer title handles itself
+
+        const sidebar = document.getElementById('sidebar');
+        sidebar.innerHTML = Object.keys(t.categories).map(key => `
+            <div class="nav-category" onclick="filterProducts('${key}')">
+                <i class="fas fa-magic"></i> <span>${t.categories[key]}</span>
+            </div>
+        `).join('');
+        displayProducts(productsData);
+        updateCartDisplay();
+    }
+
+    function displayProducts(list) {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = list.map(p => `
+            <div class="card">
+                <img src="${p.img}" alt="${currentLang === 'ar' ? p.titleAr : p.titleEn}">
+                <div style="font-weight:700; font-size:19px; margin-bottom:5px;">${currentLang === 'ar' ? p.titleAr : p.titleEn}</div>
+                <div style="color:var(--nibeti); font-weight:bold; font-size:17px;">${p.price} EGP</div>
+                <button class="buy-btn" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> ${translations[currentLang].addBtn}</button>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(id) {
+        const product = productsData.find(p => p.id === id);
+        const itemInCart = cart.find(i => i.id === id);
+        if (itemInCart) itemInCart.qty++;
+        else cart.push({ ...product, qty: 1 });
+        updateCartDisplay();
+        if(!document.getElementById('cartSidebar').classList.contains('open')) toggleCart();
+    }
+
+    function updateCartDisplay() {
+        const cartContainer = document.getElementById('cartItems');
+        const count = cart.reduce((acc, i) => acc + i.qty, 0);
+        const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+        document.getElementById('cartCount').innerText = count;
+        document.getElementById('cartTotalSum').innerText = total + " EGP";
+
+        cartContainer.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div class="cart-item-info">
+                    <div class="cart-item-title">${currentLang === 'ar' ? item.titleAr : item.titleEn}</div>
+                    <div class="cart-item-price">${item.price} EGP</div>
+                </div>
+                <div class="qty-control">
+                    <button onclick="changeQty(${item.id}, -1)" class="qty-btn"><i class="fas fa-minus"></i></button>
+                    <span style="font-weight:bold; font-size:17px; width:25px; text-align:center;">${item.qty}</span>
+                    <button onclick="changeQty(${item.id}, 1)" class="qty-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div style="font-weight:bold; width: 70px; text-align: left;">${item.price * item.qty} EGP</div>
+            </div>
+        `).join('');
+    }
+
+    function changeQty(id, amount) {
+        const item = cart.find(i => i.id === id);
+        item.qty += amount;
+        if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+        updateCartDisplay();
+    }
+
+    function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
+    
+    function openCheckoutModal() {
+        if (cart.length === 0) return alert(currentLang === 'ar' ? "السلة فارغة!" : "Cart is empty!");
+        document.getElementById('checkoutModal').style.display = 'flex';
+    }
+
+    function closeCheckoutModal() { document.getElementById('checkoutModal').style.display = 'none'; }
+
+    function filterProducts(cat) {
+        if(cat === 'all') displayProducts(productsData);
+        else displayProducts(productsData.filter(p => p.category === cat));
+        window.location.href = '#products';
+    }
+
+    function sendOrder() {
+        const name = document.getElementById('userName').value;
+        const phone = document.getElementById('userPhone').value;
+        const address = document.getElementById('userAddress').value;
+
+        if (!name || !phone || !address) {
+            return alert(currentLang === 'ar' ? "من فضلك أكمل جميع البيانات" : "Please fill all details");
+        }
+
+        let msg = `*طلب جديد من متجر Pearl ✨💎*\n\n`;
+        msg += `تم استلام الطلب رقم #${orderNumber} بنجاح\n\n`;
+        msg += `*بيانات العميل:*\n`;
+        msg += `الاسم: ${name}\n`;
+        msg += `التليفون: ${phone}\n`;
+        msg += `العنوان: ${address}\n\n`;
+        
+        msg += `*تفاصيل الطلب:*\n`;
+        cart.forEach(i => {
+            msg += `• ${currentLang === 'ar' ? i.titleAr : i.titleEn} | العدد: ${i.qty} | الثمن: ${i.price * i.qty} EGP\n`;
+        });
+
+        msg += `\n*إجمالي الفاتورة:* ${document.getElementById('cartTotalSum').innerText}\n\n`;
+        msg += `شكراً لاختياركم Pearl، نتمنى لكِ يوماً مشرقاً كاللؤلؤة! ✨`;
+
+        orderNumber++;
+        localStorage.setItem('orderNumber', orderNumber);
+
+        window.open(`https://wa.me/${myWhatsApp}?text=${encodeURIComponent(msg)}`, '_blank');
+        closeCheckoutModal();
+        cart = []; // مسح السلة بعد الطلب
+        updateCartDisplay();
+        toggleCart(); // إغلاق السلة
+    }
+
+    // إعداد أولي
+    updateUI();
+</script>
+</body>
+</html>
